@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="KdG.ConventionChecker.Tests/KdG.ConventionChecker.Tests.csproj" />
+  <Project Path="KdG.ConventionChecker/KdG.ConventionChecker.csproj" />
+</Solution>
