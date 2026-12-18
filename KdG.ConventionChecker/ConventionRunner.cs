@@ -1,6 +1,7 @@
 ﻿using KdG.ConventionChecker.Checks;
 using KdG.ConventionChecker.Checks.NLayer;
 using KdG.ConventionChecker.Model;
+using KdG.ConventionChecker.Reporting;
 
 namespace KdG.ConventionChecker;
 
@@ -31,5 +32,19 @@ public class ConventionRunner
         }
 
         return findings;
+    }
+
+    public CheckReport RunAndReport(IReadOnlyList<Type> types, string path, bool openInBrowser = false)
+    {
+        var report = new CheckReport(Run(types));
+
+        new HtmlReportWriter().WriteToFile(report, path);
+
+        if (openInBrowser)
+        {
+            ReportOpener.Open(path);
+        }
+
+        return report;
     }
 }
