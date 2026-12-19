@@ -1,8 +1,10 @@
 ﻿using KdG.ConventionChecker.Checks;
+using KdG.ConventionChecker.Checks.EF;
 using KdG.ConventionChecker.Checks.Fundamentals;
 using KdG.ConventionChecker.Checks.NLayer;
 using KdG.ConventionChecker.Checks.Validation;
 using KdG.ConventionChecker.Model;
+using KdG.ConventionChecker.Tests.Fixtures.EfCore.ModelRestriction.Bad;
 
 namespace KdG.ConventionChecker.Tests;
 
@@ -73,21 +75,28 @@ public class ConventionRunnerTests
         types.AddRange(BadLayerTypes());
         types.Add(typeof(BadDomainDal.BL.Domain.Item));
 
-        var runner = new ConventionRunner(new List<ICheck>
-        {
-            new NamingCheck(),
-            new CrudPrefixCheck(),
-            new NamespaceCheck(_ => FakeBlAssembly),
-            new LooseCouplingCheck(),
-            new LayerDependencyCheck(),
-            new PublicFieldCheck(),
-            new CSharpNamingCheck(),
-            new ValidationAttributeCheck()
-        });
+        var runner = new ConventionRunner(
+            new List<ICheck>
+            {
+                new NamingCheck(),
+                new CrudPrefixCheck(),
+                new NamespaceCheck(_ => FakeBlAssembly),
+                new LooseCouplingCheck(),
+                new LayerDependencyCheck(),
+                new PublicFieldCheck(),
+                new CSharpNamingCheck(),
+                new ValidationAttributeCheck()
+            },
+            new List<IModelCheck>
+            {
+                new ModelRestrictionCheck()
+            });
+
+        using var context = new BadContext();
 
         string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
 
-        runner.RunAndReport(types, path, openInBrowser: true);
+        runner.RunAndReport(types, path, openInBrowser: true, context: context);
     }
 
     [Fact]
