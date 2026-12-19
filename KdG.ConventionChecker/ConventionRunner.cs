@@ -1,4 +1,5 @@
 ﻿using KdG.ConventionChecker.Checks;
+using KdG.ConventionChecker.Checks.Fundamentals;
 using KdG.ConventionChecker.Checks.NLayer;
 using KdG.ConventionChecker.Model;
 using KdG.ConventionChecker.Reporting;
@@ -22,7 +23,8 @@ public class ConventionRunner
             new CrudPrefixCheck(),
             new NamespaceCheck(),
             new LooseCouplingCheck(),
-            new LayerDependencyCheck()
+            new LayerDependencyCheck(),
+            new PublicFieldCheck()
         });
     }
 
