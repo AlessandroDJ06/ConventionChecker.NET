@@ -1,6 +1,7 @@
 ﻿using KdG.ConventionChecker.Checks;
 using KdG.ConventionChecker.Checks.Fundamentals;
 using KdG.ConventionChecker.Checks.NLayer;
+using KdG.ConventionChecker.Checks.Validation;
 using KdG.ConventionChecker.Model;
 
 namespace KdG.ConventionChecker.Tests;
@@ -67,7 +68,8 @@ public class ConventionRunnerTests
             "Fixtures.NLayer.LooseCoupling.Bad.UI.CA",
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Bad",
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Good",
-            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.CSharpNaming.Bad");
+            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.CSharpNaming.Bad",
+            "KdG.ConventionChecker.Tests.Fixtures.Validation.Bad");
         types.AddRange(BadLayerTypes());
         types.Add(typeof(BadDomainDal.BL.Domain.Item));
 
@@ -79,7 +81,8 @@ public class ConventionRunnerTests
             new LooseCouplingCheck(),
             new LayerDependencyCheck(),
             new PublicFieldCheck(),
-            new CSharpNamingCheck()
+            new CSharpNamingCheck(),
+            new ValidationAttributeCheck()
         });
 
         string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
