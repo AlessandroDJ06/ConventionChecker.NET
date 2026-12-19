@@ -1,10 +1,7 @@
 ﻿using KdG.ConventionChecker.Checks;
-using KdG.ConventionChecker.Checks.EF;
-using KdG.ConventionChecker.Checks.Fundamentals;
 using KdG.ConventionChecker.Checks.NLayer;
-using KdG.ConventionChecker.Checks.Validation;
 using KdG.ConventionChecker.Model;
-using KdG.ConventionChecker.Tests.Fixtures.EfCore.ModelRestriction.Bad;
+
 
 namespace KdG.ConventionChecker.Tests;
 
@@ -56,47 +53,6 @@ public class ConventionRunnerTests
         {
             if (File.Exists(path)) File.Delete(path);
         }
-    }
-
-    [Fact]
-    public void ShowReport()
-    {
-        var types = Types(
-            "Fixtures.NLayer.CrudPrefix.Bad.BL",
-            "Fixtures.NLayer.Namespace.Bad.Wrong",
-            "Fixtures.NLayer.Naming.Good.DAL",
-            "Fixtures.NLayer.LooseCoupling.Bad.DAL",
-            "Fixtures.NLayer.LooseCoupling.Bad.BL",
-            "Fixtures.NLayer.LooseCoupling.Bad.UI.CA",
-            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Bad",
-            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Good",
-            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.CSharpNaming.Bad",
-            "KdG.ConventionChecker.Tests.Fixtures.Validation.Bad");
-        types.AddRange(BadLayerTypes());
-        types.Add(typeof(BadDomainDal.BL.Domain.Item));
-
-        var runner = new ConventionRunner(
-            new List<ICheck>
-            {
-                new NamingCheck(),
-                new CrudPrefixCheck(),
-                new NamespaceCheck(_ => FakeBlAssembly),
-                new LooseCouplingCheck(),
-                new LayerDependencyCheck(),
-                new PublicFieldCheck(),
-                new CSharpNamingCheck(),
-                new ValidationAttributeCheck()
-            },
-            new List<IModelCheck>
-            {
-                new ModelRestrictionCheck()
-            });
-
-        using var context = new BadContext();
-
-        string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
-
-        runner.RunAndReport(types, path, openInBrowser: true, context: context);
     }
 
     [Fact]

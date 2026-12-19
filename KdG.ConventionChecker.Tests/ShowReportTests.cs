@@ -1,0 +1,94 @@
+﻿using KdG.ConventionChecker.Checks;
+using KdG.ConventionChecker.Checks.EF;
+using KdG.ConventionChecker.Checks.Fundamentals;
+using KdG.ConventionChecker.Checks.NLayer;
+using KdG.ConventionChecker.Checks.Validation;
+using KdG.ConventionChecker.Model;
+using KdG.ConventionChecker.Reporting;
+using Microsoft.EntityFrameworkCore;
+using ModelRestrictionBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.ModelRestriction.Bad.BadContext;
+using DeleteBehaviorBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.DeleteBehavior.Bad.BadContext;
+
+namespace KdG.ConventionChecker.Tests;
+
+public class ShowReportTests
+{
+    private const string FakeBlAssembly = "Calculator.BL";
+
+    private static List<Type> Types(params string[] namespaces)
+    {
+        return namespaces.SelectMany(TestTypes.FromNamespace).ToList();
+    }
+
+    private static List<Type> BadLayerTypes()
+    {
+        return
+        [
+            typeof(BadDalUi.DAL.Repo),
+            typeof(BadDalBl.DAL.Repo),
+            typeof(BadBlUi.BL.Manager)
+        ];
+    }
+    
+    
+    
+    [Fact]
+    public void ShowReport()
+    {
+        var types = Types(
+            "Fixtures.NLayer.CrudPrefix.Bad.BL",
+            "Fixtures.NLayer.Namespace.Bad.Wrong",
+            "Fixtures.NLayer.Naming.Good.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.BL",
+            "Fixtures.NLayer.LooseCoupling.Bad.UI.CA",
+            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Bad",
+            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Good",
+            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.CSharpNaming.Bad",
+            "KdG.ConventionChecker.Tests.Fixtures.Validation.Bad");
+        types.AddRange(BadLayerTypes());
+        types.Add(typeof(BadDomainDal.BL.Domain.Item));
+
+        var runner = new ConventionRunner(new List<ICheck>
+        {
+            new NamingCheck(),
+            new CrudPrefixCheck(),
+            new NamespaceCheck(_ => FakeBlAssembly),
+            new LooseCouplingCheck(),
+            new LayerDependencyCheck(),
+            new PublicFieldCheck(),
+            new CSharpNamingCheck(),
+            new ValidationAttributeCheck()
+        });
+
+        string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
+
+        runner.RunAndReport(types, path, openInBrowser: true);
+    }
+    
+    [Fact]
+    public void ShowEfReport()
+    {
+        using var modelRestrictionContext = new ModelRestrictionBadContext();
+        using var deleteBehaviorContext = new DeleteBehaviorBadContext();
+
+        var findings = new List<Finding>();
+        findings.AddRange(RunModelCheck(new ModelRestrictionCheck(), modelRestrictionContext));
+        findings.AddRange(RunModelCheck(new DeleteBehaviorCheck(), deleteBehaviorContext));
+
+        WriteAndOpenReport(findings, "convention-report-ef.html");
+    }
+
+    private static List<Finding> RunModelCheck(IModelCheck check, DbContext context)
+    {
+        var runner = new ConventionRunner(new List<ICheck>(), new List<IModelCheck> { check });
+        return runner.Run([], context);
+    }
+
+    private static void WriteAndOpenReport(List<Finding> findings, string fileName)
+    {
+        string path = Path.Combine(Path.GetTempPath(), fileName);
+        new HtmlReportWriter().WriteToFile(new CheckReport(findings), path);
+        ReportOpener.Open(path);
+    }
+}

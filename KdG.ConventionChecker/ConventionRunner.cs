@@ -49,7 +49,8 @@ public class ConventionRunner
 
     private static List<IModelCheck> EfChecks() =>
     [
-        new ModelRestrictionCheck()
+        new ModelRestrictionCheck(),
+        new DeleteBehaviorCheck()
     ];
 
     public List<Finding> Run(IReadOnlyList<Type> types, DbContext? context = null)
