@@ -14,22 +14,17 @@ public class NamingCheck : ICheck
 
         foreach (Type t in types)
         {
-            if (!t.IsClass) continue;
-            if (t.Name.StartsWith("<")) continue;
-            if (t.IsAbstract && t.IsSealed) continue;
-            if (t.IsNested) continue;
-
-            if (InNamespace(t, ".BL"))
+            if (!CheckHelpers.IsRegularClass(t)) continue;
+            
+            if (CheckHelpers.InNamespace(t, ".BL"))
                 findings.AddRange(CheckLayerClass(t, "BL", "Manager", "Repository"));
-            else if (InNamespace(t, ".DAL"))
+            else if (CheckHelpers.InNamespace(t, ".DAL"))
                 findings.AddRange(CheckLayerClass(t, "DAL", "Repository", "Manager"));
         }
 
         return findings;
     }
-
-    private static bool InNamespace(Type t, string suffix)
-        => t.Namespace?.EndsWith(suffix) == true;
+    
 
     private static List<Finding> CheckLayerClass(
         Type t, string layer, string expectedSuffix, string wrongSuffix)

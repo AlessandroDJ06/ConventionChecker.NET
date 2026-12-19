@@ -18,7 +18,8 @@ public class ConventionRunner
     {
         return new ConventionRunner(new List<ICheck>
         {
-            new NamingCheck()
+            new NamingCheck(),
+            new CrudPrefixCheck()
         });
     }
 
