@@ -10,6 +10,7 @@ using ModelRestrictionBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.M
 using DeleteBehaviorBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.DeleteBehavior.Bad.BadContext;
 using DbSetBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.MissingDbSet.Bad.BadContext;
 using DomainPollutionBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.DomainPollution.Bad.BadContext;
+using ForeignKeyPropertyBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.ForeignKeyProperty.Bad.BadContext;
 
 namespace KdG.ConventionChecker.Tests;
 
@@ -75,12 +76,15 @@ public class ShowReportTests
         using var deleteBehaviorContext = new DeleteBehaviorBadContext();
         using var dbSetContext = new DbSetBadContext();
         using var domainPollutionContext = new DomainPollutionBadContext();
-
+        using var foreignKeyPropertyContext = new ForeignKeyPropertyBadContext();
+        
         var findings = new List<Finding>();
         findings.AddRange(RunModelCheck(new ModelRestrictionCheck(), modelRestrictionContext));
         findings.AddRange(RunModelCheck(new DeleteBehaviorCheck(), deleteBehaviorContext));
         findings.AddRange(RunModelCheck(new DbSetCheck(), dbSetContext));
         findings.AddRange(RunModelCheck(new DomainPollutionCheck(), domainPollutionContext));
+        findings.AddRange(RunModelCheck(new ForeignKeyPropertyCheck(), foreignKeyPropertyContext));
+        
 
         WriteAndOpenReport(findings, "convention-report-ef.html");
     }
