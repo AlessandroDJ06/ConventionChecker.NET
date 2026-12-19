@@ -66,7 +66,8 @@ public class ConventionRunnerTests
             "Fixtures.NLayer.LooseCoupling.Bad.BL",
             "Fixtures.NLayer.LooseCoupling.Bad.UI.CA",
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Bad",
-            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Good");
+            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Good",
+            "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.CSharpNaming.Bad");
         types.AddRange(BadLayerTypes());
         types.Add(typeof(BadDomainDal.BL.Domain.Item));
 
@@ -77,7 +78,8 @@ public class ConventionRunnerTests
             new NamespaceCheck(_ => FakeBlAssembly),
             new LooseCouplingCheck(),
             new LayerDependencyCheck(),
-            new PublicFieldCheck()
+            new PublicFieldCheck(),
+            new CSharpNamingCheck()
         });
 
         string path = Path.Combine(Path.GetTempPath(), "convention-report.html");

@@ -24,7 +24,8 @@ public class ConventionRunner
             new NamespaceCheck(),
             new LooseCouplingCheck(),
             new LayerDependencyCheck(),
-            new PublicFieldCheck()
+            new PublicFieldCheck(),
+            new CSharpNamingCheck()
         });
     }
 

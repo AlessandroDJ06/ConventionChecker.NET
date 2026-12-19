@@ -1,4 +1,7 @@
-﻿namespace KdG.ConventionChecker.Checks;
+﻿using System.Reflection;
+using System.Runtime.CompilerServices;
+
+namespace KdG.ConventionChecker.Checks;
 
 public class CheckHelpers
 {
@@ -18,4 +21,16 @@ public class CheckHelpers
 
         return true;
     }
+    
+    public static string StripGenericSuffix(string name)
+    {
+        var tickIndex = name.IndexOf('`');
+        return tickIndex < 0 ? name : name[..tickIndex];
+    }
+
+    public static bool IsCompilerGenerated(MemberInfo member)
+    {
+        return member.IsDefined(typeof(CompilerGeneratedAttribute), false);
+    }
+        
 }
