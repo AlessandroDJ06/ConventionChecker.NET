@@ -59,12 +59,5 @@ public class CrudPrefixCheckTests
         Assert.Equal(2, findings.Count);
     }
     
-    [Fact]
-    public void ShowReport()
-    {
-        var types = TestTypes.FromNamespace("Fixtures.NLayer.CrudPrefix.Bad.BL");
-        string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
 
-        ConventionRunner.WithDefaultChecks().RunAndReport(types, path, openInBrowser: true);
-    }
 }
