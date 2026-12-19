@@ -8,6 +8,7 @@ using KdG.ConventionChecker.Reporting;
 using Microsoft.EntityFrameworkCore;
 using ModelRestrictionBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.ModelRestriction.Bad.BadContext;
 using DeleteBehaviorBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.DeleteBehavior.Bad.BadContext;
+using DbSetBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.MissingDbSet.Bad.BadContext;
 
 namespace KdG.ConventionChecker.Tests;
 
@@ -71,10 +72,12 @@ public class ShowReportTests
     {
         using var modelRestrictionContext = new ModelRestrictionBadContext();
         using var deleteBehaviorContext = new DeleteBehaviorBadContext();
+        using var dbSetContext = new DbSetBadContext();
 
         var findings = new List<Finding>();
         findings.AddRange(RunModelCheck(new ModelRestrictionCheck(), modelRestrictionContext));
         findings.AddRange(RunModelCheck(new DeleteBehaviorCheck(), deleteBehaviorContext));
+        findings.AddRange(RunModelCheck(new DbSetCheck(), dbSetContext));
 
         WriteAndOpenReport(findings, "convention-report-ef.html");
     }
