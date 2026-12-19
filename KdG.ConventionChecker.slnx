@@ -1,4 +1,17 @@
 <Solution>
+  <Folder Name="/LayerFixtures/">
+    <Project Path="LayerFixtures/BadBlUi.BL/BadBlUi.BL.csproj" />
+    <Project Path="LayerFixtures/BadDalBl.DAL/BadDalBl.DAL.csproj" />
+    <Project Path="LayerFixtures/BadDalUi.DAL/BadDalUi.DAL.csproj" />
+    <Project Path="LayerFixtures/BadDomainDal.BL.Domain/BadDomainDal.BL.Domain.csproj" />
+    <Project Path="LayerFixtures/Good.BL.Domain/Good.BL.Domain.csproj" />
+    <Project Path="LayerFixtures/Good.BL/Good.BL.csproj" />
+    <Project Path="LayerFixtures/Good.DAL/Good.DAL.csproj" />
+    <Project Path="LayerFixtures/Good.UI.CA/Good.UI.CA.csproj" />
+    <Project Path="LayerFixtures/Shared.BL/Shared.BL.csproj" />
+    <Project Path="LayerFixtures/Shared.DAL/Shared.DAL.csproj" />
+    <Project Path="LayerFixtures/Shared.UI.CA/Shared.UI.CA.csproj" />
+  </Folder>
   <Project Path="KdG.ConventionChecker.Tests/KdG.ConventionChecker.Tests.csproj" />
   <Project Path="KdG.ConventionChecker/KdG.ConventionChecker.csproj" />
 </Solution>

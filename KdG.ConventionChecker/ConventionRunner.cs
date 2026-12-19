@@ -21,7 +21,8 @@ public class ConventionRunner
             new NamingCheck(),
             new CrudPrefixCheck(),
             new NamespaceCheck(),
-            new LooseCouplingCheck()
+            new LooseCouplingCheck(),
+            new LayerDependencyCheck()
         });
     }
 

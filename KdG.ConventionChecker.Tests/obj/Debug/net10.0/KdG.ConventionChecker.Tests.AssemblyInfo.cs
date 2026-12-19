@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KdG.ConventionChecker.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aaa21c0877fa9dcc2d904e6304b75f77d00c793d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f03b209512f4400baa689ed33f66aee11e2f7adf")]
 [assembly: System.Reflection.AssemblyProductAttribute("KdG.ConventionChecker.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KdG.ConventionChecker.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

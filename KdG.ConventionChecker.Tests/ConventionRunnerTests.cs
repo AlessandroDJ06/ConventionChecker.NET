@@ -13,6 +13,27 @@ public class ConventionRunnerTests
         return namespaces.SelectMany(TestTypes.FromNamespace).ToList();
     }
 
+    private static List<Type> BadLayerTypes()
+    {
+        return
+        [
+            typeof(BadDalUi.DAL.Repo),
+            typeof(BadDalBl.DAL.Repo),
+            typeof(BadBlUi.BL.Manager)
+        ];
+    }
+
+    private static List<Type> GoodLayerTypes()
+    {
+        return
+        [
+            typeof(Good.BL.Domain.Item),
+            typeof(Good.DAL.Repo),
+            typeof(Good.BL.Manager),
+            typeof(Good.UI.CA.Screen)
+        ];
+    }
+
     [Fact]
     public void RunAndReport_WritesHtmlFile_AndReturnsReport()
     {
@@ -43,13 +64,16 @@ public class ConventionRunnerTests
             "Fixtures.NLayer.LooseCoupling.Bad.DAL",
             "Fixtures.NLayer.LooseCoupling.Bad.BL",
             "Fixtures.NLayer.LooseCoupling.Bad.UI.CA");
+        types.AddRange(BadLayerTypes());
+        types.Add(typeof(BadDomainDal.BL.Domain.Item));
 
         var runner = new ConventionRunner(new List<ICheck>
         {
             new NamingCheck(),
             new CrudPrefixCheck(),
             new NamespaceCheck(_ => FakeBlAssembly),
-            new LooseCouplingCheck()
+            new LooseCouplingCheck(),
+            new LayerDependencyCheck()
         });
 
         string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
@@ -80,6 +104,16 @@ public class ConventionRunnerTests
     }
 
     [Fact]
+    public void Run_WithDefaultChecks_DoesNotReportLayerDependencyForTestAssembly()
+    {
+        var types = TestTypes.FromNamespace("Fixtures.NLayer.CrudPrefix.Bad.BL");
+
+        var findings = ConventionRunner.WithDefaultChecks().Run(types);
+
+        Assert.DoesNotContain(findings, f => f.Rule == "LayerDependency");
+    }
+
+    [Fact]
     public void Run_WithDefaultChecks_IncludesLooseCouplingCheck()
     {
         var types = Types(
@@ -92,6 +126,19 @@ public class ConventionRunnerTests
         Assert.Equal(2, findings.Count(f => f.Rule == "LooseCoupling"));
         Assert.All(
             findings.Where(f => f.Rule == "LooseCoupling"),
+            f => Assert.Equal(Severity.Error, f.Severity));
+    }
+
+    [Fact]
+    public void Run_WithDefaultChecks_IncludesLayerDependencyCheck()
+    {
+        var types = BadLayerTypes();
+
+        var findings = ConventionRunner.WithDefaultChecks().Run(types);
+
+        Assert.Equal(3, findings.Count(f => f.Rule == "LayerDependency"));
+        Assert.All(
+            findings.Where(f => f.Rule == "LayerDependency"),
             f => Assert.Equal(Severity.Error, f.Severity));
     }
 
@@ -135,6 +182,30 @@ public class ConventionRunnerTests
         Assert.All(findings, f => Assert.Equal("LooseCoupling", f.Rule));
         Assert.Contains(findings, f => f.Location.Contains("Bad.BL.UserManager"));
         Assert.Contains(findings, f => f.Location.Contains("Bad.UI.CA.ConsoleUi"));
+    }
+
+    [Fact]
+    public void Run_WithLayerDependencyCheckOnly_ReportsOnlyLayerDependency()
+    {
+        var types = BadLayerTypes();
+        var runner = new ConventionRunner(new List<ICheck> { new LayerDependencyCheck() });
+
+        var findings = runner.Run(types);
+
+        Assert.Equal(3, findings.Count);
+        Assert.All(findings, f => Assert.Equal("LayerDependency", f.Rule));
+        Assert.Contains(findings, f => f.Location.Contains("BadDalUi.DAL"));
+        Assert.Contains(findings, f => f.Location.Contains("BadDalBl.DAL"));
+        Assert.Contains(findings, f => f.Location.Contains("BadBlUi.BL"));
+    }
+
+    [Fact]
+    public void Run_WithLayerDependencyCheckOnly_GoodAssemblies_ReportNothing()
+    {
+        var types = GoodLayerTypes();
+        var runner = new ConventionRunner(new List<ICheck> { new LayerDependencyCheck() });
+
+        Assert.Empty(runner.Run(types));
     }
 
     [Fact]
@@ -257,6 +328,27 @@ public class ConventionRunnerTests
             Assert.Equal(2, report.WarningCount);
             Assert.Contains("LooseCoupling", html);
             Assert.Contains("ConsoleUi", html);
+        }
+        finally
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void RunAndReport_IncludesLayerDependencyFindings()
+    {
+        var types = BadLayerTypes();
+        string path = Path.Combine(Path.GetTempPath(), $"report-{Guid.NewGuid()}.html");
+
+        try
+        {
+            var report = ConventionRunner.WithDefaultChecks().RunAndReport(types, path);
+            string html = File.ReadAllText(path);
+
+            Assert.Equal(3, report.ErrorCount);
+            Assert.Contains("LayerDependency", html);
+            Assert.Contains("BadDalUi.DAL -&gt; Shared.UI.CA", html);
         }
         finally
         {

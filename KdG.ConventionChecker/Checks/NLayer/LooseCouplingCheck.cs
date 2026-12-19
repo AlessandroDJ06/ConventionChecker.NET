@@ -7,8 +7,6 @@ public class LooseCouplingCheck : ICheck
 {
     private const string Rule = "LooseCoupling";
 
-    private static readonly string[] UiSuffixes = [".UI.CA", ".UI.WF", ".UI.WPF", ".UI.Web"];
-
     public string Name { get; } = "Loose coupling in constructor parameters";
 
     public IEnumerable<Finding> Run(IReadOnlyList<Type> types)
@@ -21,7 +19,7 @@ public class LooseCouplingCheck : ICheck
 
             if (CheckHelpers.InNamespace(t, ".BL"))
                 findings.AddRange(CheckConstructors(t, ".DAL"));
-            else if (UiSuffixes.Any(s => CheckHelpers.InNamespace(t, s)))
+            else if (CheckHelpers.UiSuffixes.Any(s => CheckHelpers.InNamespace(t, s)))
                 findings.AddRange(CheckConstructors(t, ".BL"));
         }
 

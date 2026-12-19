@@ -2,6 +2,8 @@
 
 public class CheckHelpers
 {
+    public static readonly string[] UiSuffixes = [".UI.CA", ".UI.WF", ".UI.WPF", ".UI.Web"];
+
     public static bool InNamespace(Type t, string suffix)
     {
         return t.Namespace?.EndsWith(suffix) == true;

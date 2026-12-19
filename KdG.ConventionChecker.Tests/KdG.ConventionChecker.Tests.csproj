@@ -20,6 +20,17 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KdG.ConventionChecker\KdG.ConventionChecker.csproj" />
+    <ProjectReference Include="..\LayerFixtures\BadBlUi.BL\BadBlUi.BL.csproj" />
+    <ProjectReference Include="..\LayerFixtures\BadDalBl.DAL\BadDalBl.DAL.csproj" />
+    <ProjectReference Include="..\LayerFixtures\BadDalUi.DAL\BadDalUi.DAL.csproj" />
+    <ProjectReference Include="..\LayerFixtures\BadDomainDal.BL.Domain\BadDomainDal.BL.Domain.csproj" />
+    <ProjectReference Include="..\LayerFixtures\Good.BL.Domain\Good.BL.Domain.csproj" />
+    <ProjectReference Include="..\LayerFixtures\Good.BL\Good.BL.csproj" />
+    <ProjectReference Include="..\LayerFixtures\Good.DAL\Good.DAL.csproj" />
+    <ProjectReference Include="..\LayerFixtures\Good.UI.CA\Good.UI.CA.csproj" />
+    <ProjectReference Include="..\LayerFixtures\Shared.BL\Shared.BL.csproj" />
+    <ProjectReference Include="..\LayerFixtures\Shared.DAL\Shared.DAL.csproj" />
+    <ProjectReference Include="..\LayerFixtures\Shared.UI.CA\Shared.UI.CA.csproj" />
   </ItemGroup>
 
 </Project>

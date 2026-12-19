@@ -394,6 +394,109 @@
           "build/net8.0/xunit.runner.visualstudio.props": {}
         }
       },
+      "BadBlUi.BL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Shared.UI.CA": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BadBlUi.BL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BadBlUi.BL.dll": {}
+        }
+      },
+      "BadDalBl.DAL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Shared.BL": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BadDalBl.DAL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BadDalBl.DAL.dll": {}
+        }
+      },
+      "BadDalUi.DAL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Shared.UI.CA": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BadDalUi.DAL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BadDalUi.DAL.dll": {}
+        }
+      },
+      "BadDomainDal.BL.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Shared.DAL": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BadDomainDal.BL.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BadDomainDal.BL.Domain.dll": {}
+        }
+      },
+      "Good.BL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Good.BL.Domain": "1.0.0",
+          "Good.DAL": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Good.BL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Good.BL.dll": {}
+        }
+      },
+      "Good.BL.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Good.BL.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Good.BL.Domain.dll": {}
+        }
+      },
+      "Good.DAL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Good.BL.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Good.DAL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Good.DAL.dll": {}
+        }
+      },
+      "Good.UI.CA/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Good.BL": "1.0.0",
+          "Good.DAL": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Good.UI.CA.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Good.UI.CA.dll": {}
+        }
+      },
       "KdG.ConventionChecker/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -402,6 +505,36 @@
         },
         "runtime": {
           "bin/placeholder/KdG.ConventionChecker.dll": {}
+        }
+      },
+      "Shared.BL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Shared.BL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Shared.BL.dll": {}
+        }
+      },
+      "Shared.DAL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Shared.DAL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Shared.DAL.dll": {}
+        }
+      },
+      "Shared.UI.CA/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Shared.UI.CA.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Shared.UI.CA.dll": {}
         }
       }
     }
@@ -914,16 +1047,82 @@
         "xunit.runner.visualstudio.nuspec"
       ]
     },
+    "BadBlUi.BL/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/BadBlUi.BL/BadBlUi.BL.csproj",
+      "msbuildProject": "../LayerFixtures/BadBlUi.BL/BadBlUi.BL.csproj"
+    },
+    "BadDalBl.DAL/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/BadDalBl.DAL/BadDalBl.DAL.csproj",
+      "msbuildProject": "../LayerFixtures/BadDalBl.DAL/BadDalBl.DAL.csproj"
+    },
+    "BadDalUi.DAL/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/BadDalUi.DAL/BadDalUi.DAL.csproj",
+      "msbuildProject": "../LayerFixtures/BadDalUi.DAL/BadDalUi.DAL.csproj"
+    },
+    "BadDomainDal.BL.Domain/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/BadDomainDal.BL.Domain/BadDomainDal.BL.Domain.csproj",
+      "msbuildProject": "../LayerFixtures/BadDomainDal.BL.Domain/BadDomainDal.BL.Domain.csproj"
+    },
+    "Good.BL/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/Good.BL/Good.BL.csproj",
+      "msbuildProject": "../LayerFixtures/Good.BL/Good.BL.csproj"
+    },
+    "Good.BL.Domain/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/Good.BL.Domain/Good.BL.Domain.csproj",
+      "msbuildProject": "../LayerFixtures/Good.BL.Domain/Good.BL.Domain.csproj"
+    },
+    "Good.DAL/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/Good.DAL/Good.DAL.csproj",
+      "msbuildProject": "../LayerFixtures/Good.DAL/Good.DAL.csproj"
+    },
+    "Good.UI.CA/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/Good.UI.CA/Good.UI.CA.csproj",
+      "msbuildProject": "../LayerFixtures/Good.UI.CA/Good.UI.CA.csproj"
+    },
     "KdG.ConventionChecker/1.0.0": {
       "type": "project",
       "path": "../KdG.ConventionChecker/KdG.ConventionChecker.csproj",
       "msbuildProject": "../KdG.ConventionChecker/KdG.ConventionChecker.csproj"
+    },
+    "Shared.BL/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/Shared.BL/Shared.BL.csproj",
+      "msbuildProject": "../LayerFixtures/Shared.BL/Shared.BL.csproj"
+    },
+    "Shared.DAL/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/Shared.DAL/Shared.DAL.csproj",
+      "msbuildProject": "../LayerFixtures/Shared.DAL/Shared.DAL.csproj"
+    },
+    "Shared.UI.CA/1.0.0": {
+      "type": "project",
+      "path": "../LayerFixtures/Shared.UI.CA/Shared.UI.CA.csproj",
+      "msbuildProject": "../LayerFixtures/Shared.UI.CA/Shared.UI.CA.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "BadBlUi.BL >= 1.0.0",
+      "BadDalBl.DAL >= 1.0.0",
+      "BadDalUi.DAL >= 1.0.0",
+      "BadDomainDal.BL.Domain >= 1.0.0",
+      "Good.BL >= 1.0.0",
+      "Good.BL.Domain >= 1.0.0",
+      "Good.DAL >= 1.0.0",
+      "Good.UI.CA >= 1.0.0",
       "KdG.ConventionChecker >= 1.0.0",
       "Microsoft.NET.Test.Sdk >= 17.14.1",
+      "Shared.BL >= 1.0.0",
+      "Shared.DAL >= 1.0.0",
+      "Shared.UI.CA >= 1.0.0",
       "coverlet.collector >= 6.0.4",
       "xunit >= 2.9.3",
       "xunit.runner.visualstudio >= 3.1.4"
@@ -957,6 +1156,39 @@
           "projectReferences": {
             "C:\\ConventionChecker\\KdG.ConventionChecker\\KdG.ConventionChecker.csproj": {
               "projectPath": "C:\\ConventionChecker\\KdG.ConventionChecker\\KdG.ConventionChecker.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\BadBlUi.BL\\BadBlUi.BL.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\BadBlUi.BL\\BadBlUi.BL.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\BadDalBl.DAL\\BadDalBl.DAL.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\BadDalBl.DAL\\BadDalBl.DAL.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\BadDalUi.DAL\\BadDalUi.DAL.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\BadDalUi.DAL\\BadDalUi.DAL.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\BadDomainDal.BL.Domain\\BadDomainDal.BL.Domain.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\BadDomainDal.BL.Domain\\BadDomainDal.BL.Domain.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\Good.BL.Domain\\Good.BL.Domain.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\Good.BL.Domain\\Good.BL.Domain.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\Good.BL\\Good.BL.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\Good.BL\\Good.BL.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\Good.DAL\\Good.DAL.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\Good.DAL\\Good.DAL.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\Good.UI.CA\\Good.UI.CA.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\Good.UI.CA\\Good.UI.CA.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\Shared.BL\\Shared.BL.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\Shared.BL\\Shared.BL.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\Shared.DAL\\Shared.DAL.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\Shared.DAL\\Shared.DAL.csproj"
+            },
+            "C:\\ConventionChecker\\LayerFixtures\\Shared.UI.CA\\Shared.UI.CA.csproj": {
+              "projectPath": "C:\\ConventionChecker\\LayerFixtures\\Shared.UI.CA\\Shared.UI.CA.csproj"
             }
           }
         }
