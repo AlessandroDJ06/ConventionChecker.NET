@@ -18,18 +18,25 @@ public class ConventionRunner
 
     public static ConventionRunner WithDefaultChecks()
     {
-        return new ConventionRunner(new List<ICheck>
-        {
-            new NamingCheck(),
-            new CrudPrefixCheck(),
-            new NamespaceCheck(),
-            new LooseCouplingCheck(),
-            new LayerDependencyCheck(),
-            new PublicFieldCheck(),
-            new CSharpNamingCheck(),
-            new ValidationAttributeCheck()
-        });
+        return new(CodeChecks());  
     }
+
+    public static ConventionRunner WithCodeChecks()
+    {
+        return new(CodeChecks());
+    } 
+
+    private static List<ICheck> CodeChecks() =>
+    [
+        new NamingCheck(),
+        new CrudPrefixCheck(),
+        new NamespaceCheck(),
+        new LooseCouplingCheck(),
+        new LayerDependencyCheck(),
+        new PublicFieldCheck(),
+        new CSharpNamingCheck(),
+        new ValidationAttributeCheck()
+    ];
 
     public List<Finding> Run(IReadOnlyList<Type> types)
     {
