@@ -8,6 +8,11 @@ public class ConventionRunnerTests
 {
     private const string FakeBlAssembly = "Calculator.BL";
 
+    private static List<Type> Types(params string[] namespaces)
+    {
+        return namespaces.SelectMany(TestTypes.FromNamespace).ToList();
+    }
+
     [Fact]
     public void RunAndReport_WritesHtmlFile_AndReturnsReport()
     {
@@ -31,16 +36,20 @@ public class ConventionRunnerTests
     [Fact]
     public void ShowReport()
     {
-        var types = TestTypes.FromNamespace("Fixtures.NLayer.CrudPrefix.Bad.BL")
-            .Concat(TestTypes.FromNamespace("Fixtures.NLayer.Namespace.Bad.Wrong"))
-            .Concat(TestTypes.FromNamespace("Fixtures.NLayer.Naming.Good.DAL"))
-            .ToList();
+        var types = Types(
+            "Fixtures.NLayer.CrudPrefix.Bad.BL",
+            "Fixtures.NLayer.Namespace.Bad.Wrong",
+            "Fixtures.NLayer.Naming.Good.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.BL",
+            "Fixtures.NLayer.LooseCoupling.Bad.UI.CA");
 
         var runner = new ConventionRunner(new List<ICheck>
         {
             new NamingCheck(),
             new CrudPrefixCheck(),
-            new NamespaceCheck(_ => FakeBlAssembly)
+            new NamespaceCheck(_ => FakeBlAssembly),
+            new LooseCouplingCheck()
         });
 
         string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
@@ -71,6 +80,35 @@ public class ConventionRunnerTests
     }
 
     [Fact]
+    public void Run_WithDefaultChecks_IncludesLooseCouplingCheck()
+    {
+        var types = Types(
+            "Fixtures.NLayer.LooseCoupling.Bad.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.BL",
+            "Fixtures.NLayer.LooseCoupling.Bad.UI.CA");
+
+        var findings = ConventionRunner.WithDefaultChecks().Run(types);
+
+        Assert.Equal(2, findings.Count(f => f.Rule == "LooseCoupling"));
+        Assert.All(
+            findings.Where(f => f.Rule == "LooseCoupling"),
+            f => Assert.Equal(Severity.Error, f.Severity));
+    }
+
+    [Fact]
+    public void Run_WithDefaultChecks_GoodLooseCouplingTypes_ReportNothing()
+    {
+        var types = Types(
+            "Fixtures.NLayer.LooseCoupling.Good.DAL",
+            "Fixtures.NLayer.LooseCoupling.Good.BL",
+            "Fixtures.NLayer.LooseCoupling.Good.UI.CA");
+
+        var findings = ConventionRunner.WithDefaultChecks().Run(types);
+
+        Assert.Empty(findings);
+    }
+
+    [Fact]
     public void Run_WithSingleCheck_OnlyRunsThatCheck()
     {
         var types = TestTypes.FromNamespace("Fixtures.NLayer.CrudPrefix.Bad.BL");
@@ -80,6 +118,23 @@ public class ConventionRunnerTests
 
         Assert.All(findings, f => Assert.Equal("CrudPrefix", f.Rule));
         Assert.Equal(2, findings.Count);
+    }
+
+    [Fact]
+    public void Run_WithLooseCouplingCheckOnly_ReportsOnlyLooseCoupling()
+    {
+        var types = Types(
+            "Fixtures.NLayer.LooseCoupling.Bad.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.BL",
+            "Fixtures.NLayer.LooseCoupling.Bad.UI.CA");
+        var runner = new ConventionRunner(new List<ICheck> { new LooseCouplingCheck() });
+
+        var findings = runner.Run(types);
+
+        Assert.Equal(2, findings.Count);
+        Assert.All(findings, f => Assert.Equal("LooseCoupling", f.Rule));
+        Assert.Contains(findings, f => f.Location.Contains("Bad.BL.UserManager"));
+        Assert.Contains(findings, f => f.Location.Contains("Bad.UI.CA.ConsoleUi"));
     }
 
     [Fact]
@@ -112,6 +167,29 @@ public class ConventionRunnerTests
         Assert.Equal(2, findings.Count(f => f.Rule == "Naming"));
         Assert.Equal(2, findings.Count(f => f.Rule == "CrudPrefix"));
         Assert.Equal(2, findings.Count(f => f.Rule == "Namespace"));
+    }
+
+    [Fact]
+    public void Run_WithAllFourChecks_CombinesAllRules()
+    {
+        var types = Types(
+            "Fixtures.NLayer.LooseCoupling.Bad.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.BL",
+            "Fixtures.NLayer.LooseCoupling.Bad.UI.CA");
+        var runner = new ConventionRunner(new List<ICheck>
+        {
+            new NamingCheck(),
+            new CrudPrefixCheck(),
+            new NamespaceCheck(),
+            new LooseCouplingCheck()
+        });
+
+        var findings = runner.Run(types);
+
+        Assert.Equal(2, findings.Count(f => f.Rule == "LooseCoupling"));
+        Assert.Equal(2, findings.Count(f => f.Rule == "Naming"));
+        Assert.DoesNotContain(findings, f => f.Rule == "CrudPrefix");
+        Assert.DoesNotContain(findings, f => f.Rule == "Namespace");
     }
 
     [Fact]
@@ -154,6 +232,31 @@ public class ConventionRunnerTests
             Assert.Equal(1, report.ErrorCount);
             Assert.Equal(3, report.WarningCount);
             Assert.Contains("DeleteArticle", File.ReadAllText(path));
+        }
+        finally
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void RunAndReport_IncludesLooseCouplingFindings()
+    {
+        var types = Types(
+            "Fixtures.NLayer.LooseCoupling.Bad.DAL",
+            "Fixtures.NLayer.LooseCoupling.Bad.BL",
+            "Fixtures.NLayer.LooseCoupling.Bad.UI.CA");
+        string path = Path.Combine(Path.GetTempPath(), $"report-{Guid.NewGuid()}.html");
+
+        try
+        {
+            var report = ConventionRunner.WithDefaultChecks().RunAndReport(types, path);
+            string html = File.ReadAllText(path);
+
+            Assert.Equal(2, report.ErrorCount);
+            Assert.Equal(2, report.WarningCount);
+            Assert.Contains("LooseCoupling", html);
+            Assert.Contains("ConsoleUi", html);
         }
         finally
         {

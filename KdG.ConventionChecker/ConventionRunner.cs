@@ -20,7 +20,8 @@ public class ConventionRunner
         {
             new NamingCheck(),
             new CrudPrefixCheck(),
-            new NamespaceCheck()
+            new NamespaceCheck(),
+            new LooseCouplingCheck()
         });
     }
 
