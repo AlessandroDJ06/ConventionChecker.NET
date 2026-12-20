@@ -7,7 +7,7 @@
 Elke check komt uit de slides van de cursus. Per categorie staat hieronder in welke slidedeck en op welke slides de regel staat.
 
 <details>
-<summary><b>Fundamentals</b> (deck 02, C# Language Fundamentals)</summary>
+<summary><b>Fundamentals</b> (C# Language Fundamentals)</summary>
 
 | Check | Slides |
 |---|---|
@@ -17,7 +17,7 @@ Elke check komt uit de slides van de cursus. Per categorie staat hieronder in we
 </details>
 
 <details>
-<summary><b>N-Layer</b> (deck 03, N-Layer Architectuur)</summary>
+<summary><b>N-Layer</b> (N-Layer Architectuur)</summary>
 
 | Check | Slides |
 |---|---|
@@ -30,7 +30,7 @@ Elke check komt uit de slides van de cursus. Per categorie staat hieronder in we
 </details>
 
 <details>
-<summary><b>Validation</b> (deck 04, Validatie)</summary>
+<summary><b>Validation</b> (Validatie)</summary>
 
 | Check | Slides |
 |---|---|
@@ -39,28 +39,28 @@ Elke check komt uit de slides van de cursus. Per categorie staat hieronder in we
 </details>
 
 <details>
-<summary><b>Entity Framework</b> (deck 05 deel 1 en deel 2)</summary>
+<summary><b>Entity Framework</b> (deel 1 en deel 2)</summary>
 
-| Check | Deck | Slides |
+| Check | Deel | Slides |
 |---|---|---|
-| `ModelRestrictionCheck` | 05 deel 1 | p.19 (enkel classes, geen structs; elk model heeft een unique identifier) |
-| `DbSetCheck` | 05 deel 1 | p.23 (een `DbSet<T>` per model in de container-klasse) |
-| `DomainPollutionCheck` | 05 deel 2 | p.6–7 (Data Annotations vs Fluent API, attributen vervuilen de BL-laag) |
-| `ForeignKeyPropertyCheck` | 05 deel 2 | p.19, p.24–25 (FK via shadow property in plaats van een FK-property) |
-| `RelationshipCheck` | 05 deel 2 | p.22 (beide kanten van een relatie), p.27 (0..1-op-0..1), p.28 (1-op-1 als owned type), p.29–30 (n-op-n met eigen tussen-model en PK-keuze) |
-| `DeleteBehaviorCheck` | 05 deel 2 | p.45 (cascading delete: verplicht = Cascade, optioneel = ClientSetNull) |
+| `ModelRestrictionCheck` | deel 1 | p.19 (enkel classes, geen structs; elk model heeft een unique identifier) |
+| `DbSetCheck` | deel 1 | p.23 (een `DbSet<T>` per model in de container-klasse) |
+| `DomainPollutionCheck` | deel 2 | p.6–7 (Data Annotations vs Fluent API, attributen vervuilen de BL-laag) |
+| `ForeignKeyPropertyCheck` | deel 2 | p.19, p.24–25 (FK via shadow property in plaats van een FK-property) |
+| `RelationshipCheck` | deel 2 | p.22 (beide kanten van een relatie), p.27 (0..1-op-0..1), p.28 (1-op-1 als owned type), p.29–30 (n-op-n met eigen tussen-model en PK-keuze) |
+| `DeleteBehaviorCheck` | deel 2 | p.45 (cascading delete: verplicht = Cascade, optioneel = ClientSetNull) |
 
 </details>
 
 <details>
-<summary><b>Web</b> (deck 06a ASP.NET MVC en 06b ASP.NET Web API)</summary>
+<summary><b>Web</b> (ASP.NET MVC en 06b ASP.NET Web API)</summary>
 
-| Check | Deck | Slides |
-|---|---|---|
-| `ControllerNamingCheck` | 06a / 06b | 06a p.33, 06b p.19 (naming convention: suffix `Controller`) |
-| `ControllerBaseCheck` | 06b | p.19 (`ControllerBase` voor Web API, `Controller` voegt view-functionaliteit toe voor MVC) |
-| `ApiControllerCheck` | 06b | p.13 (prefix `api` en meervoud in de url), p.22 (`[Route]`), p.32–33 (`[ApiController]`) |
-| `HttpAttributeCheck` | 06b | p.21–22 (action-methodes mappen op `[HttpGet]`, `[HttpPost]`, `[HttpPut]`, `[HttpDelete]`) |
+| Check |  Slides |
+|---|---|
+| `ControllerNamingCheck` | 06a p.33, 06b p.19 (naming convention: suffix `Controller`) |
+| `ControllerBaseCheck` | p.19 (`ControllerBase` voor Web API, `Controller` voegt view-functionaliteit toe voor MVC) |
+| `ApiControllerCheck` |  p.13 (prefix `api` en meervoud in de url), p.22 (`[Route]`), p.32–33 (`[ApiController]`) |
+| `HttpAttributeCheck` | p.21–22 (action-methodes mappen op `[HttpGet]`, `[HttpPost]`, `[HttpPut]`, `[HttpDelete]`) |
 
 </details>
 </details>
@@ -129,6 +129,8 @@ Het rapport opent automatisch in je browser. In Rider kun je `--check` ook inste
 - Zie je `No built DLL for ...` in de console, dan is dat project niet gebouwd.
 - Ik garandeer niet dat alles getest wordt. Deze versie is zo volledig als mogelijk maar het kan zijn dat een regel vergeten is
 </detail>
+
+(*tests in de test module zijn door ai geschreven dus het kan zijn dat de checker faalt op een edge case, open gerust een issue als je dit merkt*)
 
 
 
