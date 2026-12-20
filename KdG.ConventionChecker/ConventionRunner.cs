@@ -48,7 +48,8 @@ public class ConventionRunner
         new ValidationAttributeCheck(),
         new ControllerNamingCheck(),
         new ControllerBaseCheck(),
-        new ApiControllerCheck()
+        new ApiControllerCheck(),
+        new HttpAttributeCheck()
     ];
 
     private static List<IModelCheck> EfChecks() =>
