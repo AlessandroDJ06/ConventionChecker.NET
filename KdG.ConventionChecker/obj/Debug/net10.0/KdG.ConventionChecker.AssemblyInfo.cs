@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
-[assembly: System.Reflection.AssemblyCompanyAttribute("KdG.ConventionChecker")]
+[assembly: System.Reflection.AssemblyCompanyAttribute("Alessandro De Jongh")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
+[assembly: System.Reflection.AssemblyDescriptionAttribute("Reflection-based convention checker for .NET N-Layer, EF Core and Web projects")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f5588c67c48b3d5dd294bd588375edabef4665d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bbbee2be7f49f891fe7270215cdc21ec7d19e16f")]
 [assembly: System.Reflection.AssemblyProductAttribute("KdG.ConventionChecker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KdG.ConventionChecker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
