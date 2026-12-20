@@ -46,7 +46,8 @@ public class ConventionRunner
         new PublicFieldCheck(),
         new CSharpNamingCheck(),
         new ValidationAttributeCheck(),
-        new ControllerNamingCheck()
+        new ControllerNamingCheck(),
+        new ControllerBaseCheck()
     ];
 
     private static List<IModelCheck> EfChecks() =>

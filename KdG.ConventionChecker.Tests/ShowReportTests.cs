@@ -54,7 +54,8 @@ public class ShowReportTests
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Good",
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.CSharpNaming.Bad",
             "KdG.ConventionChecker.Tests.Fixtures.Validation.Bad",
-            "KdG.ConventionChecker.Tests.Fixtures.Web.ControllerNaming.Bad");
+            "KdG.ConventionChecker.Tests.Fixtures.Web.ControllerNaming.Bad",
+            "KdG.ConventionChecker.Tests.Fixtures.Web.ControllerBaseInheritance.Bad");
         types.AddRange(BadLayerTypes());
         types.Add(typeof(BadDomainDal.BL.Domain.Item));
 
@@ -68,7 +69,8 @@ public class ShowReportTests
             new PublicFieldCheck(),
             new CSharpNamingCheck(),
             new ValidationAttributeCheck(),
-            new ControllerNamingCheck()
+            new ControllerNamingCheck(),
+            new ControllerBaseCheck()
         });
 
         string path = Path.Combine(Path.GetTempPath(), "convention-report.html");
