@@ -49,7 +49,8 @@ public class ConventionRunner
         new ControllerNamingCheck(),
         new ControllerBaseCheck(),
         new ApiControllerCheck(),
-        new HttpAttributeCheck()
+        new HttpAttributeCheck(),
+        new DeferredExecutionCheck()
     ];
 
     private static List<IModelCheck> EfChecks() =>

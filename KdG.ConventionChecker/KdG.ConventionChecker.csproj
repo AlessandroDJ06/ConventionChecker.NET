@@ -16,9 +16,24 @@
 
   <PropertyGroup>
     <PackageId>KdG.ConventionChecker</PackageId>
-    <Version>1.1.2</Version>
+    <Version>1.2.0</Version>
     <Authors>Alessandro De Jongh</Authors>
     <Description>Reflection-based convention checker for .NET N-Layer, EF Core and Web projects</Description>
+    <PackageTags>conventions;architecture;n-layer;efcore;aspnetcore;testing</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 Alessandro De Jongh</Copyright>
+    <RepositoryUrl>https://github.com/AlessandroDJ06/ConventionChecker.NET</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/AlessandroDJ06/ConventionChecker.NET</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>
