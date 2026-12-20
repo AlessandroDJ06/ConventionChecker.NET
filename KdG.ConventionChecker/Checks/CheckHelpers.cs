@@ -38,6 +38,8 @@ public class CheckHelpers
     {
         return !t.IsAbstract && typeof(ControllerBase).IsAssignableFrom(t);
     }
-        
+    
+    public static bool IsApiController(Type t) =>
+        IsController(t) && !typeof(Controller).IsAssignableFrom(t);
         
 }
