@@ -58,7 +58,8 @@ public class ConventionRunner
         new DeleteBehaviorCheck(),
         new DomainPollutionCheck(),
         new ForeignKeyPropertyCheck(),
-        new RelationshipCheck()
+        new RelationshipCheck(),
+        new DbSetCheck()
     ];
 
     public List<Finding> Run(IReadOnlyList<Type> types, DbContext? context = null)
