@@ -129,10 +129,11 @@ Het rapport opent automatisch in je browser. In Rider kun je `--check` ook inste
 - Zie je `No built DLL for ...` in de console, dan is dat project niet gebouwd.
 - Ik garandeer niet dat alles getest wordt. Deze versie is zo volledig als mogelijk maar het kan zijn dat een regel vergeten is
 </detail>
+</details>
+
+
 
 (*tests in de test module zijn door ai geschreven dus het kan zijn dat de checker faalt op een edge case, open gerust een issue als je dit merkt*)
-
-
 
 
 
