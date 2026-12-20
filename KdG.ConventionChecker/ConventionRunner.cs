@@ -52,7 +52,8 @@ public class ConventionRunner
         new ModelRestrictionCheck(),
         new DeleteBehaviorCheck(),
         new DomainPollutionCheck(),
-        new ForeignKeyPropertyCheck()
+        new ForeignKeyPropertyCheck(),
+        new RelationshipCheck()
     ];
 
     public List<Finding> Run(IReadOnlyList<Type> types, DbContext? context = null)

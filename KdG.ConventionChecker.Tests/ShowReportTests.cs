@@ -5,6 +5,10 @@ using KdG.ConventionChecker.Checks.NLayer;
 using KdG.ConventionChecker.Checks.Validation;
 using KdG.ConventionChecker.Model;
 using KdG.ConventionChecker.Reporting;
+using KdG.ConventionChecker.Tests.Fixtures.EfCore.Relationship.AutomaticManyToMany;
+using KdG.ConventionChecker.Tests.Fixtures.EfCore.Relationship.MissingNavigation;
+using KdG.ConventionChecker.Tests.Fixtures.EfCore.Relationship.OneToOne;
+using KdG.ConventionChecker.Tests.Fixtures.EfCore.Relationship.SingleKeyJoinModel;
 using Microsoft.EntityFrameworkCore;
 using ModelRestrictionBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.ModelRestriction.Bad.BadContext;
 using DeleteBehaviorBadContext = KdG.ConventionChecker.Tests.Fixtures.EfCore.DeleteBehavior.Bad.BadContext;
@@ -77,6 +81,10 @@ public class ShowReportTests
         using var dbSetContext = new DbSetBadContext();
         using var domainPollutionContext = new DomainPollutionBadContext();
         using var foreignKeyPropertyContext = new ForeignKeyPropertyBadContext();
+        using var missingNavigationContext = new MissingNavigationContext();
+        using var automaticManyToManyContext = new AutomaticManyToManyContext();
+        using var oneToOneContext = new OneToOneContext();
+        using var singleKeyJoinModelContext = new SingleKeyJoinModelContext();
         
         var findings = new List<Finding>();
         findings.AddRange(RunModelCheck(new ModelRestrictionCheck(), modelRestrictionContext));
@@ -84,6 +92,10 @@ public class ShowReportTests
         findings.AddRange(RunModelCheck(new DbSetCheck(), dbSetContext));
         findings.AddRange(RunModelCheck(new DomainPollutionCheck(), domainPollutionContext));
         findings.AddRange(RunModelCheck(new ForeignKeyPropertyCheck(), foreignKeyPropertyContext));
+        findings.AddRange(RunModelCheck(new RelationshipCheck(), missingNavigationContext));
+        findings.AddRange(RunModelCheck(new RelationshipCheck(), automaticManyToManyContext));
+        findings.AddRange(RunModelCheck(new RelationshipCheck(), oneToOneContext));
+        findings.AddRange(RunModelCheck(new RelationshipCheck(), singleKeyJoinModelContext));
         
 
         WriteAndOpenReport(findings, "convention-report-ef.html");
