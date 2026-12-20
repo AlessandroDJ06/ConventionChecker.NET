@@ -3,6 +3,7 @@ using KdG.ConventionChecker.Checks.EF;
 using KdG.ConventionChecker.Checks.Fundamentals;
 using KdG.ConventionChecker.Checks.NLayer;
 using KdG.ConventionChecker.Checks.Validation;
+using KdG.ConventionChecker.Checks.Web;
 using KdG.ConventionChecker.Model;
 using KdG.ConventionChecker.Reporting;
 using KdG.ConventionChecker.Tests.Fixtures.EfCore.Relationship.AutomaticManyToMany;
@@ -52,7 +53,8 @@ public class ShowReportTests
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Bad",
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.PublicFields.Good",
             "KdG.ConventionChecker.Tests.Fixtures.Fundamentals.CSharpNaming.Bad",
-            "KdG.ConventionChecker.Tests.Fixtures.Validation.Bad");
+            "KdG.ConventionChecker.Tests.Fixtures.Validation.Bad",
+            "KdG.ConventionChecker.Tests.Fixtures.Web.ControllerNaming.Bad");
         types.AddRange(BadLayerTypes());
         types.Add(typeof(BadDomainDal.BL.Domain.Item));
 
@@ -65,7 +67,8 @@ public class ShowReportTests
             new LayerDependencyCheck(),
             new PublicFieldCheck(),
             new CSharpNamingCheck(),
-            new ValidationAttributeCheck()
+            new ValidationAttributeCheck(),
+            new ControllerNamingCheck()
         });
 
         string path = Path.Combine(Path.GetTempPath(), "convention-report.html");

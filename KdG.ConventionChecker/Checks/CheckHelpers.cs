@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using System.Runtime.CompilerServices;
+using Microsoft.AspNetCore.Mvc;
 
 namespace KdG.ConventionChecker.Checks;
 
@@ -32,5 +33,11 @@ public class CheckHelpers
     {
         return member.IsDefined(typeof(CompilerGeneratedAttribute), false);
     }
+
+    public static bool IsController(Type t)
+    {
+        return !t.IsAbstract && typeof(ControllerBase).IsAssignableFrom(t);
+    }
+        
         
 }

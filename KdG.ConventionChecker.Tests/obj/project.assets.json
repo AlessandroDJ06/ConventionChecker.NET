@@ -727,7 +727,10 @@
         },
         "runtime": {
           "bin/placeholder/KdG.ConventionChecker.dll": {}
-        }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       },
       "Shared.BL/1.0.0": {
         "type": "project",

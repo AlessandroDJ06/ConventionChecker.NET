@@ -3,6 +3,7 @@ using KdG.ConventionChecker.Checks.EF;
 using KdG.ConventionChecker.Checks.Fundamentals;
 using KdG.ConventionChecker.Checks.NLayer;
 using KdG.ConventionChecker.Checks.Validation;
+using KdG.ConventionChecker.Checks.Web;
 using KdG.ConventionChecker.Model;
 using KdG.ConventionChecker.Reporting;
 using Microsoft.EntityFrameworkCore;
@@ -44,7 +45,8 @@ public class ConventionRunner
         new LayerDependencyCheck(),
         new PublicFieldCheck(),
         new CSharpNamingCheck(),
-        new ValidationAttributeCheck()
+        new ValidationAttributeCheck(),
+        new ControllerNamingCheck()
     ];
 
     private static List<IModelCheck> EfChecks() =>
