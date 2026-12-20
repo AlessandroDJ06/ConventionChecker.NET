@@ -31,7 +31,22 @@ public class CheckHelpers
 
     public static bool IsCompilerGenerated(MemberInfo member)
     {
-        return member.IsDefined(typeof(CompilerGeneratedAttribute), false);
+        for (var current = member as Type ?? member.DeclaringType;
+             current is not null;
+             current = current.DeclaringType)
+        {
+            if (current.IsDefined(typeof(CompilerGeneratedAttribute), false)) return true;
+            if (current.Namespace == "AspNetCoreGeneratedDocument") return true;
+            if (current.Name.Contains('<') || current.Name.Contains('>')) return true;
+        }
+        
+        if (member is not Type)
+        {
+            if (member.IsDefined(typeof(CompilerGeneratedAttribute), false)) return true;
+            if (member.Name.Contains('<') || member.Name.Contains('>')) return true;
+        }
+
+        return false;
     }
 
     public static bool IsController(Type t)

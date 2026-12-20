@@ -5,7 +5,7 @@
   },
   "projects": {
     "C:\\ConventionChecker\\KdG.ConventionChecker\\KdG.ConventionChecker.csproj": {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "restore": {
         "projectUniqueName": "C:\\ConventionChecker\\KdG.ConventionChecker\\KdG.ConventionChecker.csproj",
         "projectName": "KdG.ConventionChecker",
@@ -20,6 +20,7 @@
           "net10.0"
         ],
         "sources": {
+          "C:\\nuget-local": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

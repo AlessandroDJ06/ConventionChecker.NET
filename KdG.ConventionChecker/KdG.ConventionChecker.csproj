@@ -16,7 +16,7 @@
 
   <PropertyGroup>
     <PackageId>KdG.ConventionChecker</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Authors>Alessandro De Jongh</Authors>
     <Description>Reflection-based convention checker for .NET N-Layer, EF Core and Web projects</Description>
   </PropertyGroup>
