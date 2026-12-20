@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Reflection-based convention checker for .NET N-Layer, EF Core and Web projects")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bbbee2be7f49f891fe7270215cdc21ec7d19e16f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4379c8b81a8174e9a75e5848d7015ca175759682")]
 [assembly: System.Reflection.AssemblyProductAttribute("KdG.ConventionChecker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KdG.ConventionChecker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

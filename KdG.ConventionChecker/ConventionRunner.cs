@@ -85,4 +85,10 @@ public class ConventionRunner
         if (openInBrowser) ReportOpener.Open(path);
         return report;
     }
+
+    public static IReadOnlyList<Type> Solution(params string[] exclude)
+    {
+        return SolutionLoader.LoadTypes(exclude);
+    }
+        
 }
